@@ -5,6 +5,27 @@ import { useApi } from '../hooks/useApi';
 import { LoadingPage, ErrorMessage } from '../components/Loading';
 
 const Rules = () => {
+  const { data: serverRules, loading, error, refetch } = useApi(() => rulesService.getRules());
+
+  if (loading) {
+    return <LoadingPage message="Loading server rules..." />;
+  }
+
+  if (error) {
+    return (
+      <div className="min-h-screen bg-black p-8">
+        <ErrorMessage error={error} onRetry={refetch} />
+      </div>
+    );
+  }
+
+  if (!serverRules) {
+    return (
+      <div className="min-h-screen bg-black p-8">
+        <ErrorMessage error="No server rules found" />
+      </div>
+    );
+  }
   const getSectionIcon = (index) => {
     const icons = [Users, Target, AlertTriangle, Gavel, Shield];
     const IconComponent = icons[index] || Shield;
