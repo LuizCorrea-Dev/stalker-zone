@@ -5,6 +5,12 @@ import { useApi } from '../hooks/useApi';
 import { LoadingPage, ErrorMessage, LoadingSkeleton } from '../components/Loading';
 
 const Community = () => {
+  const { data: communityStats, loading: statsLoading, error: statsError } = useApi(() => communityService.getStats());
+  const { data: forumPosts, loading: postsLoading, error: postsError } = useApi(() => communityService.getPosts());
+
+  if (statsLoading && postsLoading) {
+    return <LoadingPage message="Loading community data..." />;
+  }
   return (
     <div className="min-h-screen bg-black">
       {/* Hero Banner */}
