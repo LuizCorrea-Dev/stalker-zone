@@ -63,22 +63,34 @@ const Community = () => {
                 {/* Stats */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
                   <div className="bg-zinc-800 rounded-lg p-6 border border-slate-600">
-                    <div className="text-3xl font-bold text-blue-400 mb-2">
-                      {mockCommunityData.memberCount}
-                    </div>
-                    <div className="text-gray-300">Total Members</div>
+                    {statsLoading ? (
+                      <LoadingSkeleton lines={2} />
+                    ) : (
+                      <>
+                        <div className="text-3xl font-bold text-blue-400 mb-2">
+                          {communityStats?.member_count || "0"}
+                        </div>
+                        <div className="text-gray-300">Total Members</div>
+                      </>
+                    )}
                   </div>
                   <div className="bg-zinc-800 rounded-lg p-6 border border-slate-600">
-                    <div className="text-3xl font-bold text-green-400 mb-2">
-                      {mockCommunityData.onlineCount}
-                    </div>
-                    <div className="text-gray-300">Online Now</div>
+                    {statsLoading ? (
+                      <LoadingSkeleton lines={2} />
+                    ) : (
+                      <>
+                        <div className="text-3xl font-bold text-green-400 mb-2">
+                          {communityStats?.online_count || "0"}
+                        </div>
+                        <div className="text-gray-300">Online Now</div>
+                      </>
+                    )}
                   </div>
                 </div>
                 
                 {/* Discord Button */}
                 <a 
-                  href={mockCommunityData.discordLink}
+                  href={communityStats?.discord_link || "#"}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center bg-blue-600 hover:bg-blue-700 text-white font-bold px-8 py-4 rounded-lg transition-all duration-300 transform hover:scale-105"
@@ -87,6 +99,12 @@ const Community = () => {
                   Join Discord Server
                   <ExternalLink className="ml-3 h-5 w-5" />
                 </a>
+                
+                {statsError && (
+                  <div className="mt-4">
+                    <ErrorMessage error={statsError} />
+                  </div>
+                )}
               </div>
             </div>
           </div>
