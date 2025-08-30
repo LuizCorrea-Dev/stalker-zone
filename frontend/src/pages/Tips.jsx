@@ -8,14 +8,30 @@ const Tips = () => {
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [searchTerm, setSearchTerm] = useState('');
 
-  const categories = ['All', 'Survival', 'Exploration', 'Base Building', 'Factions', 'Combat'];
+  // Get categories
+  const { data: categories } = useApi(() => tipsService.getCategories(), []);
+  
+  // Get tips with filtering
+  const { data: tips, loading, error, refetch } = useApi(() => {
+    const params = {};
+    if (selectedCategory !== 'All') {
+      params.category = selectedCategory;
+    }
+    return tipsService.getTips(params);
+  }, [selectedCategory]);
 
-  const filteredTips = mockTips.filter(tip => {
-    const matchesCategory = selectedCategory === 'All' || tip.category === selectedCategory;
-    const matchesSearch = tip.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         tip.excerpt.toLowerCase().includes(searchTerm.toLowerCase());
-    return matchesCategory && matchesSearch;
-  });
+  // Filter tips by search term locally
+  const filteredTips = tips?.filter(tip => 
+    tip.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    tip.excerpt.toLowerCase().includes(searchTerm.toLowerCase())
+  ) || [];
+
+  // Categories for filter buttons
+  const filterCategories = ['All', ...(categories || [])];
+
+  if (loading && !tips) {
+    return <LoadingPage message="Loading survival knowledge..." />;
+  }
 
   return (
     <div className="min-h-screen bg-black">
