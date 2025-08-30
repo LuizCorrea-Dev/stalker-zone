@@ -87,7 +87,7 @@ const Tips = () => {
                     <span className="text-gray-300">Filter:</span>
                   </div>
                   <div className="flex flex-wrap gap-2">
-                    {categories.map((category) => (
+                    {filterCategories.map((category) => (
                       <button
                         key={category}
                         onClick={() => setSelectedCategory(category)}
