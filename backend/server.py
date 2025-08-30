@@ -48,6 +48,15 @@ async def get_status_checks():
     status_checks = await db.status_checks.find().to_list(1000)
     return [StatusCheck(**status_check) for status_check in status_checks]
 
+# Health check endpoint
+@api_router.get("/health")
+async def health_check():
+    return {
+        "status": "healthy",
+        "message": "The Zone is operational",
+        "timestamp": datetime.utcnow()
+    }
+
 # Include all route modules
 api_router.include_router(rules.router, tags=["Rules"])
 api_router.include_router(lore.router, tags=["Lore"])
