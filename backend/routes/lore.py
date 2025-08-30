@@ -1,5 +1,5 @@
 from fastapi import APIRouter, HTTPException
-from ..models import LoreChapter, LoreChapterCreate
+from models import LoreChapter, LoreChapterCreate
 from typing import List
 from datetime import datetime
 
