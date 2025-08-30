@@ -1,5 +1,5 @@
 from fastapi import APIRouter, HTTPException
-from ..models import ForumPost, ForumPostCreate, CommunityStats, CommunityStatsUpdate
+from models import ForumPost, ForumPostCreate, CommunityStats, CommunityStatsUpdate
 from typing import List
 from datetime import datetime
 
