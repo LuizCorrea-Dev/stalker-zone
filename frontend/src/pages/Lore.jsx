@@ -1,6 +1,8 @@
 import React from 'react';
 import { BookOpen, Calendar, MapPin, Zap } from 'lucide-react';
-import { mockLoreContent } from '../mock/mockData';
+import { loreService } from '../services/api';
+import { useApi } from '../hooks/useApi';
+import { LoadingPage, ErrorMessage } from '../components/Loading';
 
 const Lore = () => {
   return (
