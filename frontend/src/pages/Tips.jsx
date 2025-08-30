@@ -1,6 +1,8 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Lightbulb, Calendar, User, ChevronRight, Filter, Search } from 'lucide-react';
-import { mockTips } from '../mock/mockData';
+import { tipsService } from '../services/api';
+import { useApi } from '../hooks/useApi';
+import { LoadingPage, ErrorMessage, LoadingCard } from '../components/Loading';
 
 const Tips = () => {
   const [selectedCategory, setSelectedCategory] = useState('All');
