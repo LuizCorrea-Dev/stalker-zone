@@ -65,16 +65,16 @@ const Rules = () => {
           {/* Header */}
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-              {mockServerRules.title}
+              {serverRules.title}
             </h2>
             <p className="text-lg text-orange-400 font-medium">
-              {mockServerRules.subtitle}
+              {serverRules.subtitle}
             </p>
           </div>
 
           {/* Rules Sections */}
           <div className="space-y-12">
-            {mockServerRules.sections.map((section, index) => (
+            {serverRules.sections.map((section, index) => (
               <div key={section.id} className="bg-zinc-900 rounded-xl border border-slate-600 overflow-hidden">
                 
                 {/* Section Header */}
