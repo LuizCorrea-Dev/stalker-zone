@@ -59,10 +59,10 @@ const Lore = () => {
           {/* Header */}
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-              {mockLoreContent.title}
+              The Zone Chronicles
             </h2>
             <p className="text-lg text-green-400 font-medium mb-8">
-              {mockLoreContent.subtitle}
+              A History Written in Blood and Radiation
             </p>
             
             {/* Timeline Header */}
@@ -84,7 +84,7 @@ const Lore = () => {
             <div className="absolute left-8 top-0 bottom-0 w-0.5 bg-gradient-to-b from-green-600 via-orange-600 to-red-600"></div>
             
             <div className="space-y-16">
-              {mockLoreContent.content.map((chapter, index) => (
+              {loreChapters.map((chapter, index) => (
                 <div key={chapter.id} className="relative flex items-start space-x-8">
                   
                   {/* Timeline Dot */}
@@ -101,7 +101,7 @@ const Lore = () => {
                         {chapter.title}
                       </h3>
                       <div className="text-sm text-gray-400 italic">
-                        {chapter.imageDescription}
+                        {chapter.image_description}
                       </div>
                     </div>
                     
