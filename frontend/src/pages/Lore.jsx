@@ -5,6 +5,27 @@ import { useApi } from '../hooks/useApi';
 import { LoadingPage, ErrorMessage } from '../components/Loading';
 
 const Lore = () => {
+  const { data: loreChapters, loading, error, refetch } = useApi(() => loreService.getLore());
+
+  if (loading) {
+    return <LoadingPage message="Loading Zone chronicles..." />;
+  }
+
+  if (error) {
+    return (
+      <div className="min-h-screen bg-black p-8">
+        <ErrorMessage error={error} onRetry={refetch} />
+      </div>
+    );
+  }
+
+  if (!loreChapters || loreChapters.length === 0) {
+    return (
+      <div className="min-h-screen bg-black p-8">
+        <ErrorMessage error="No lore chapters found" />
+      </div>
+    );
+  }
   return (
     <div className="min-h-screen bg-black">
       {/* Hero Banner */}
