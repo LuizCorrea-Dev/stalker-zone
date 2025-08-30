@@ -108,7 +108,17 @@ const Tips = () => {
 
           {/* Tips Grid */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            {filteredTips.map((tip) => (
+            {loading ? (
+              // Loading state
+              Array.from({ length: 4 }).map((_, index) => (
+                <LoadingCard key={index} />
+              ))
+            ) : error ? (
+              <div className="col-span-full">
+                <ErrorMessage error={error} onRetry={refetch} />
+              </div>
+            ) : (
+              filteredTips.map((tip) => (
               <article key={tip.id} className="bg-zinc-900 rounded-xl border border-slate-600 overflow-hidden hover:border-orange-600 transition-colors group">
                 
                 {/* Tip Image */}
