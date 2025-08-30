@@ -5,7 +5,7 @@ from datetime import datetime
 
 router = APIRouter()
 
-from ..server import db
+from server import db
 
 @router.get("/lore", response_model=List[LoreChapter])
 async def get_lore_chapters():
