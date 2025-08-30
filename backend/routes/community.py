@@ -5,7 +5,7 @@ from datetime import datetime
 
 router = APIRouter()
 
-from server import db
+from database import db
 
 # Community Stats Endpoints
 @router.get("/community/stats", response_model=CommunityStats)
