@@ -1,5 +1,5 @@
 from fastapi import APIRouter, HTTPException, Query
-from ..models import SurvivalTip, SurvivalTipCreate
+from models import SurvivalTip, SurvivalTipCreate
 from typing import List, Optional
 from datetime import datetime
 
