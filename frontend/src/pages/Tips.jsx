@@ -162,7 +162,8 @@ const Tips = () => {
                   </button>
                 </div>
               </article>
-            ))}
+              ))
+            )}
           </div>
 
           {/* No Results */}
