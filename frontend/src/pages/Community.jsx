@@ -1,6 +1,8 @@
 import React from 'react';
 import { Users, MessageCircle, ExternalLink, Clock, User, MessageSquare } from 'lucide-react';
-import { mockCommunityData } from '../mock/mockData';
+import { communityService } from '../services/api';
+import { useApi } from '../hooks/useApi';
+import { LoadingPage, ErrorMessage, LoadingSkeleton } from '../components/Loading';
 
 const Community = () => {
   return (
