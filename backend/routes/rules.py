@@ -1,6 +1,6 @@
 from fastapi import APIRouter, HTTPException
 from motor.motor_asyncio import AsyncIOMotorDatabase
-from ..models import ServerRules, ServerRulesCreate
+from models import ServerRules, ServerRulesCreate
 from typing import List
 from datetime import datetime
 import os
