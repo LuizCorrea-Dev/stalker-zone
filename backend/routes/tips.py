@@ -5,7 +5,7 @@ from datetime import datetime
 
 router = APIRouter()
 
-from server import db
+from database import db
 
 @router.get("/tips", response_model=List[SurvivalTip])
 async def get_survival_tips(
