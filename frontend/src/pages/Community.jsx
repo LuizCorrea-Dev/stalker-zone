@@ -131,7 +131,18 @@ const Community = () => {
               
               {/* Forum Posts */}
               <div className="divide-y divide-slate-600">
-                {mockCommunityData.forumPosts.map((post) => (
+                {postsLoading ? (
+                  Array.from({ length: 3 }).map((_, index) => (
+                    <div key={index} className="p-6">
+                      <LoadingSkeleton lines={3} />
+                    </div>
+                  ))
+                ) : postsError ? (
+                  <div className="p-6">
+                    <ErrorMessage error={postsError} />
+                  </div>
+                ) : forumPosts && forumPosts.length > 0 ? (
+                  forumPosts.map((post) => (
                   <div key={post.id} className="p-6 hover:bg-zinc-800/50 transition-colors">
                     <div className="flex items-start justify-between">
                       <div className="flex-1">
