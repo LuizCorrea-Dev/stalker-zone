@@ -8,7 +8,7 @@ import os
 router = APIRouter()
 
 # Get MongoDB database from main app
-from ..server import db
+from server import db
 
 @router.get("/rules", response_model=ServerRules)
 async def get_server_rules():
