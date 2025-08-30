@@ -160,7 +160,7 @@ const Community = () => {
                           </div>
                           <div className="flex items-center space-x-1">
                             <Clock className="h-4 w-4" />
-                            <span>{post.lastActivity}</span>
+                            <span>{new Date(post.last_activity).toLocaleString()}</span>
                           </div>
                         </div>
                       </div>
@@ -169,7 +169,12 @@ const Community = () => {
                       </div>
                     </div>
                   </div>
-                ))}
+                  ))
+                ) : (
+                  <div className="p-6 text-center text-gray-400">
+                    No forum posts available
+                  </div>
+                )}
               </div>
               
               {/* Forum Footer */}
