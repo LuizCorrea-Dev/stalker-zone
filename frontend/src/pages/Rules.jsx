@@ -1,6 +1,8 @@
 import React from 'react';
 import { Shield, AlertTriangle, Users, Gavel, Target } from 'lucide-react';
-import { mockServerRules } from '../mock/mockData';
+import { rulesService } from '../services/api';
+import { useApi } from '../hooks/useApi';
+import { LoadingPage, ErrorMessage } from '../components/Loading';
 
 const Rules = () => {
   const getSectionIcon = (index) => {
